@@ -137,7 +137,23 @@ if (location.search === "?gas-review=1" && window.opener && window.top === windo
       const {supabase} = await import("./integrations/supabase/client");
       const {data:{user}}=await supabase.auth.getUser();
       if (!user) {port.postMessage({login:true});return;}
-      if (!window.confirm("Proveri vidljive naloge za poslednjih 90 dana? GAS dobija samo broj, status i datum mogućih poklapanja. Bez cena i promena naloga.")) {port.postMessage({cancel:true});return;}
+      const approved = await new Promise<boolean>(resolve=>{
+        const dialog=document.createElement("dialog");
+        dialog.style.cssText="margin:auto;padding:24px;max-width:min(440px,90vw);border:1px solid #ddd;border-radius:14px;background:white;color:#24202d";
+        const title=document.createElement("strong");title.textContent="Gama AI Sales";
+        const desc=document.createElement("p");desc.textContent="Proveri vidljive naloge za poslednjih 90 dana? GAS dobija samo broj, status i datum mogućih poklapanja. Bez cena i promena naloga.";desc.style.margin="16px 0";
+        dialog.append(title,desc);
+        for(const ok of [true,false]){
+          const button=document.createElement("button");
+          button.textContent=ok?"Proveri naloge":"Odustani";
+          button.style.cssText="padding:10px 14px;margin-right:8px;border-radius:8px;background:"+(ok?"#613594;color:white":"#eee;color:#222");
+          button.onclick=()=>dialog.close(ok?"yes":"no");
+          dialog.append(button);
+        }
+        dialog.onclose=()=>{dialog.remove();resolve(dialog.returnValue==="yes")};
+        document.body.append(dialog);dialog.showModal();
+      });
+      if (!approved) {port.postMessage({cancel:true});return;}
       const since=new Date(Date.now()-90*86400000).toISOString();
       const matches:{index:number;ref:string;status:string;date:string;exact:boolean}[]=[];
       let count=0;
