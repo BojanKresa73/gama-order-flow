@@ -187,3 +187,50 @@ if (location.search === "?gas-review=1" && window.opener && window.top === windo
   window.addEventListener("message",onGas);
   parentWindow.postMessage({kind:"gas-ready-v1"},gasOrigin);
 }
+
+// GAS: return only unique contacts already present in the caller's mailbox.
+if (location.search === "?gas-clients=1" && window.opener && window.top === window) {
+ const originG="https://gama-ai-seles.briny-okapi-7752.chatgpt.site"
+ const caller=window.opener
+ async function syncClients(e:MessageEvent){
+  if(e.source!==caller||e.origin!==originG||e.data?.kind!=="clients-v1"||!e.ports[0])return
+  window.removeEventListener("message",syncClients)
+  const port=e.ports[0]
+  try{
+   const emails=e.data.emails
+   if(!Array.isArray(emails)||emails.length>2000||emails.some(s=>typeof s!=="string"||s.length>254))throw Error()
+   const {supabase}=await import("./integrations/supabase/client")
+   if(!(await supabase.auth.getUser()).data.user)return port.postMessage({error:"Prijavi se u aplikaciju za naloge."})
+   if(!confirm("Uporedi "+emails.length+" adresa iz GAS-a sa dostupnim kupcima? Za jedinstvena poklapanja GAS čuva naziv, PIB, MB i oznaku provere u Minimaxu. Bez iznosa ili promena u nalozima."))return port.postMessage({error:"Provera otkazana."})
+   const wanted=new Set(emails),hits=new Map<string,any[]>()
+   const norm=(v:string)=>v.trim().toLowerCase().replace(/\s+/g," ")
+   for(let start=0;;start+=250){
+    if(start>=50000)throw Error()
+    const {data,error}=await supabase.from("clients").select("id,name,email,notification_email,notification_email_2,pib,maticni_broj").order("id").range(start,start+249)
+    if(error||!data)throw Error()
+    for(const c of data)for(const email of new Set([c.email,c.notification_email,c.notification_email_2].map(v=>norm(v||"")))){
+     if(wanted.has(email))hits.set(email,[...(hits.get(email)||[]),c])
+    }
+    if(data.length<250)break
+   }
+   const mm=new Set<string>()
+   let available=true
+   for(let start=0;;start+=250){
+    if(start>=50000){available=false;break}
+    const {data,error}=await supabase.from("mm_partners").select("tax_number,minimax_id").order("minimax_id").range(start,start+249)
+    if(error||!data){available=false;break}
+    for(const row of data){if(row.tax_number)mm.add(row.tax_number.trim())}
+    if(data.length<250)break
+   }
+   const records=[]
+   for(const [email,cs] of hits){
+    if(cs.length!==1||!cs[0].name?.trim())continue
+    const c=cs[0],pib=/^\d{9}$/.test(c.pib)?c.pib:"",mb=/^\d{8}$/.test(c.maticni_broj)?c.maticni_broj:""
+    records.push({email,name:c.name.trim(),pib,mb,mm:available&&!!pib&&mm.has(pib)})
+   }
+   port.postMessage({records,available:available&&mm.size>0,ambiguous:[...hits.values()].filter(v=>v.length>1).length})
+  }catch{port.postMessage({error:"Čitanje nije uspelo. Prethodni podaci su sačuvani."})}
+ }
+ window.addEventListener("message",syncClients)
+ caller.postMessage({kind:"clients-ready"},originG)
+}
