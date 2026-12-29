@@ -22,4 +22,6 @@
 
 - [x] Krajnji klijent: unos/izmena, detalji, lista, otpremnica i Excel, bez novog Minimax izvoza
 - [x] Probni bilten samo Bojanu (1 poruka, status sent)
-- [ ] Bilten Brand Box komercijalistima — čeka odobrenje probne poruke
+- [ ] Bilten Brand Box Account Manager timu — čeka odobrenje probne poruke
+
+- [x] Ulepšati bilten, navesti Saru Lango (Account Executive), poslati novu probu samo Bojanu — potvrđeno 1 uspešno slanje
