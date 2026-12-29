@@ -1,3 +1,4 @@
+import { parseEndClientName } from '../_shared/end-client.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.75.0';
 import { Buffer } from "node:buffer";
 // @ts-ignore
@@ -22,6 +23,7 @@ interface CreateWorkOrderInput {
   film_note?: string;
   kind?: string;
   prep_hours?: number;
+  end_client_name?: string | null;
   sales_rep_name?: string | null;
   sales_rep_email?: string | null;
 }
@@ -94,6 +96,8 @@ Deno.serve(async (req) => {
       throw new Error('Missing required fields: client_id, type, order_type');
     }
 
+    const endClientName = parseEndClientName(input.end_client_name);
+
     // Generate order code
     const year = new Date().getFullYear();
     const nextSerial = await getNextSerial(supabase, input.type, year);
@@ -124,6 +128,7 @@ Deno.serve(async (req) => {
         lamination: input.lamination,
         film_note: input.film_note,
         prep_hours: input.prep_hours || 0,
+        end_client_name: endClientName,
         sales_rep_name: input.sales_rep_name || null,
         sales_rep_email: input.sales_rep_email || null,
         created_by: user.id,

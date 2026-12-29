@@ -1,3 +1,4 @@
+import { parseEndClientName } from '../_shared/end-client.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.75.0';
 import { fitOnRoll } from '../_shared/film-calculations.ts';
 
@@ -21,6 +22,7 @@ interface UpdateWorkOrderRequest {
     trial_print?: boolean;
     trial_sheets?: number;
     prep_hours?: number;
+    end_client_name?: string | null;
     sales_rep_name?: string | null;
     sales_rep_email?: string | null;
   };
@@ -62,6 +64,10 @@ Deno.serve(async (req) => {
     }
 
     const payload: UpdateWorkOrderRequest = await req.json();
+
+    if (Object.prototype.hasOwnProperty.call(payload.header, 'end_client_name')) {
+      payload.header.end_client_name = parseEndClientName(payload.header.end_client_name);
+    }
 
     // Normalize kind
     const kindMap: Record<string, string> = {

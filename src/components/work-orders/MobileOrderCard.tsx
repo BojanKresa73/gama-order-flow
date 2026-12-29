@@ -15,6 +15,7 @@ interface WorkOrder {
   invalid_reason?: string;
   job_name?: string | null;
   notes?: string | null;
+  end_client_name?: string | null;
   clients?: { name: string };
   profiles?: { full_name: string };
   _closedByName?: string;
@@ -101,6 +102,7 @@ export const MobileOrderCard = ({
           </div>
         </div>
 
+        {order.end_client_name && <p className="text-sm mb-3 break-words">Krajnji klijent: {order.end_client_name}</p>}
         {/* Info Row */}
         <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground mb-3">
           <div>

@@ -19,3 +19,7 @@
 - [x] Ažurnost knjigovodstva i izvoda, objašnjenje stanja banke i glavne knjige
 - [ ] Upis poslednjih izvoda iz banke (Natalija)
 - [ ] Objavljivanje – čeka odluku vlasnika
+
+- [x] Krajnji klijent: unos/izmena, detalji, lista, otpremnica i Excel, bez novog Minimax izvoza
+- [x] Probni bilten samo Bojanu (1 poruka, status sent)
+- [ ] Bilten Brand Box komercijalistima — čeka odobrenje probne poruke

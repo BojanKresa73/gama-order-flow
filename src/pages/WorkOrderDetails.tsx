@@ -570,6 +570,10 @@ const WorkOrderDetails = () => {
                       </div>
                     )}
                   </div>
+                  {workOrder.end_client_name && (
+                    <div><p className="text-sm text-muted-foreground">Krajnji klijent (za fakturu)</p>
+                      <p className="font-medium break-words">{workOrder.end_client_name}</p></div>
+                  )}
                   {workOrder.notes && (
                     <div>
                       <p className="text-sm text-muted-foreground">Napomene</p>

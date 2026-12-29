@@ -4748,6 +4748,7 @@ export type Database = {
           ctp_machine_id: string | null
           deleted_at: string | null
           display_order_number: string | null
+          end_client_name: string | null
           film_note: string | null
           film_price_override_eur_per_m: number | null
           id: string
@@ -4796,6 +4797,7 @@ export type Database = {
           ctp_machine_id?: string | null
           deleted_at?: string | null
           display_order_number?: string | null
+          end_client_name?: string | null
           film_note?: string | null
           film_price_override_eur_per_m?: number | null
           id?: string
@@ -4843,6 +4845,7 @@ export type Database = {
           ctp_machine_id?: string | null
           deleted_at?: string | null
           display_order_number?: string | null
+          end_client_name?: string | null
           film_note?: string | null
           film_price_override_eur_per_m?: number | null
           id?: string

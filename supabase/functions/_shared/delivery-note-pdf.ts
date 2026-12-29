@@ -519,7 +519,8 @@ export async function generateDeliveryNotePDF(
 
       // Client info card below
       const clientCardY = secondRowY - cardHeight - 15;
-      const clientCardHeight = 55;
+      const endClientName = workOrder.end_client_name?.trim();
+      const clientCardHeight = endClientName ? 75 : 55;
       
       drawRoundedRect(page, margin, clientCardY - clientCardHeight, contentWidth, clientCardHeight, COLORS.bgCard, COLORS.border);
       
@@ -552,6 +553,12 @@ export async function generateDeliveryNotePDF(
         });
       }
 
+      if (endClientName) {
+        let text = `Krajnji klijent: ${endClientName.replace(/[\r\n\t]/g, ' ')}`;
+        const maxWidth = contentWidth - 30;
+        while (text.length > 0 && notoFont.widthOfTextAtSize(text, 10) > maxWidth) text = text.slice(0, -1);
+        page.drawText(text, { x: margin + 15, y: clientCardY - 55, size: 10, font: notoFont, color: COLORS.textDark });
+      }
       return clientCardY - clientCardHeight - 20;
     };
 

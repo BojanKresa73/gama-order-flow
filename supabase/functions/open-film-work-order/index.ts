@@ -1,3 +1,4 @@
+import { parseEndClientName } from '../_shared/end-client.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.75.0';
 
 const corsHeaders = {
@@ -17,6 +18,7 @@ interface OpenFilmOrderRequest {
   client_id: string;
   order_type: string;
   client_email?: string;
+  end_client_name?: string | null;
   sales_rep_name?: string | null;
   sales_rep_email?: string | null;
   note?: string;
@@ -60,6 +62,8 @@ Deno.serve(async (req) => {
 
     const payload: OpenFilmOrderRequest = await req.json();
     const payloadCopy = JSON.parse(JSON.stringify(payload)); // For error logging
+
+    const endClientName = parseEndClientName(payload.end_client_name);
 
     // Validate required fields
     if (!payload.client_id) {
@@ -212,6 +216,7 @@ Deno.serve(async (req) => {
         serial: serial,
         year: currentYear,
         notes: payload.note,
+        end_client_name: endClientName,
         sales_rep_name: payload.sales_rep_name || null,
         sales_rep_email: payload.sales_rep_email || null,
       })

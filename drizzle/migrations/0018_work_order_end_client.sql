@@ -1,0 +1,2 @@
+ALTER TABLE public.work_orders ADD COLUMN IF NOT EXISTS end_client_name text;
+COMMENT ON COLUMN public.work_orders.end_client_name IS 'Optional name of the customer ordering client is producing this job for; not the invoice recipient.';

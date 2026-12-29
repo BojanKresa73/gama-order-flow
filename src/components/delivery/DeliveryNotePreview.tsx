@@ -24,6 +24,7 @@ interface DeliveryNote {
 const DeliveryNotePreview = ({ workOrderId }: DeliveryNotePreviewProps) => {
   const [deliveryNote, setDeliveryNote] = useState<DeliveryNote | null>(null);
   const [workOrderNumber, setWorkOrderNumber] = useState<string>("");
+  const [endClientName, setEndClientName] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -37,13 +38,14 @@ const DeliveryNotePreview = ({ workOrderId }: DeliveryNotePreviewProps) => {
       // Fetch work order number
       const { data: workOrder } = await supabase
         .from("work_orders")
-        .select("order_number")
+        .select("order_number, end_client_name")
         .eq("id", workOrderId)
         .is("deleted_at", null)
         .single();
 
       if (workOrder) {
         setWorkOrderNumber(workOrder.order_number);
+        setEndClientName(workOrder.end_client_name);
       }
 
       // Fetch delivery note
@@ -97,6 +99,7 @@ const DeliveryNotePreview = ({ workOrderId }: DeliveryNotePreviewProps) => {
         </CardTitle>
       </CardHeader>
       <CardContent className="p-6 space-y-6">
+        {endClientName && <p><strong>Krajnji klijent:</strong> {endClientName}</p>}
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-sm text-muted-foreground">Klijent</p>

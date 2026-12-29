@@ -460,6 +460,7 @@ const DeliveryNotePreview = () => {
 
             <div className="client-box">
               <p><strong>Klijent:</strong> {selectedOrder.clients?.name}</p>
+              {selectedOrder.end_client_name && <p><strong>Krajnji klijent:</strong> {selectedOrder.end_client_name}</p>}
               {selectedOrder.clients?.pib && selectedOrder.clients.pib.trim() && (
                 <p><strong>PIB:</strong> {selectedOrder.clients.pib}</p>
               )}

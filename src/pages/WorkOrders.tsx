@@ -373,6 +373,7 @@ const WorkOrders = () => {
       for (const order of ordersToExport) {
         const base = {
           "Broj naloga": order.display_order_number || order.order_number, "Klijent": order.clients?.name || '', "PIB klijenta": clientPibMap.get(order.client_id) || '',
+          "Krajnji klijent": order.end_client_name || '', "Komercijalista": order.sales_rep_name || '',
           "Tip": getOrderTypeLabel(order.order_type), "Posao": order.job_name || '', "Status": order.status === 'open' ? 'Otvoren' : 'Zatvoren',
           "Datum kreiranja": format(new Date(order.created_at), 'dd.MM.yyyy'), "Datum zatvaranja": order.closed_at ? format(new Date(order.closed_at), 'dd.MM.yyyy') : '', "Napomena": order.notes || '',
         };

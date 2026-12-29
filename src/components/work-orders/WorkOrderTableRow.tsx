@@ -142,7 +142,9 @@ export const WorkOrderTableRow = ({
         )}
 
       </TableCell>
-      <TableCell>{order.clients?.name}</TableCell>
+      <TableCell>{order.clients?.name}
+        {order.end_client_name && <span className="block text-xs text-muted-foreground mt-1 break-words">Krajnji klijent: {order.end_client_name}</span>}
+      </TableCell>
       <TableCell>{getOrderTypeLabel(order.order_type)}</TableCell>
       <TableCell className="text-right font-medium">{getOrderQuantity(order)}</TableCell>
       <TableCell>{getStatusBadge(order.status, order.invalidated_at, order.deleted_at)}</TableCell>

@@ -97,6 +97,7 @@ const NewWorkOrder = () => {
   const [formData, setFormData] = useState({
     client_id: searchParams.get("clientId") || "",
     notification_email: "",
+    end_client_name: "",
     sales_rep_id: "",
     sales_rep_name: "",
     sales_rep_email: "",
@@ -281,6 +282,7 @@ const NewWorkOrder = () => {
         sales_rep_id: "",
         sales_rep_name: order.sales_rep_name || "",
         sales_rep_email: order.sales_rep_email || "",
+        end_client_name: order.end_client_name || "",
         notes: order.notes || "",
         trial_print: order.trial_print || false,
         trial_sheets: order.trial_sheets || 0,
@@ -505,7 +507,8 @@ const NewWorkOrder = () => {
                 trial_print: formData.trial_print,
                 trial_sheets: formData.trial_sheets,
                 prep_hours: formData.prep_hours,
-                sales_rep_name: formData.sales_rep_name || null,
+                end_client_name: formData.end_client_name.trim() || null,
+              sales_rep_name: formData.sales_rep_name || null,
                 sales_rep_email: formData.sales_rep_email || null,
               },
               items: itemsDiff,
@@ -578,6 +581,7 @@ const NewWorkOrder = () => {
             body: {
               client_id: formData.client_id,
               client_email: formData.notification_email,
+              end_client_name: formData.end_client_name.trim() || null,
               sales_rep_name: formData.sales_rep_name || null,
               sales_rep_email: formData.sales_rep_email || null,
               order_type: 'film',
@@ -627,6 +631,7 @@ const NewWorkOrder = () => {
         lamination: formData.lamination,
         film_note: formData.notes,
         prep_hours: formData.prep_hours,
+        end_client_name: formData.end_client_name.trim() || null,
         sales_rep_name: formData.sales_rep_name || null,
         sales_rep_email: formData.sales_rep_email || null,
       };
@@ -960,6 +965,15 @@ const NewWorkOrder = () => {
                   )}
                 </div>
               )}
+
+              <div className="space-y-2">
+                <Label htmlFor="end_client_name">Krajnji klijent (za fakturu)</Label>
+                <Input id="end_client_name" maxLength={200}
+                  value={formData.end_client_name}
+                  onChange={(e) => setFormData({ ...formData, end_client_name: e.target.value })}
+                  placeholder="Naziv klijenta za kojeg se radi posao" />
+                <p className="text-xs text-muted-foreground">Opciono. Primalac računa ostaje izabrani klijent; ovaj naziv služi za napomenu na fakturi.</p>
+              </div>
 
               <Tabs value={orderType} onValueChange={(v) => setOrderType(v as any)}>
                 <TabsList className="grid w-full grid-cols-4">
