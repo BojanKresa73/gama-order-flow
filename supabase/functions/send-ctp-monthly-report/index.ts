@@ -140,7 +140,13 @@ function buildHtml(opts: {
 <tr><td align="center">
 <table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden;">
   <tr><td style="background:#1a2366;padding:20px 24px;">
-    <img src="${LOGO_URL}" alt="Gama United" height="42" style="height:42px;display:block;border:0;">
+    <table width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td valign="middle"><img src="${LOGO_URL}" alt="Gama United" height="42" style="height:42px;display:block;border:0;"></td>
+      <td valign="middle" align="right" style="padding-left:16px;">
+        <div style="font:11px Arial,sans-serif;color:#aab3e6;letter-spacing:1px;text-transform:uppercase;">Izveštaj za klijenta</div>
+        <div style="font:bold 17px Arial,sans-serif;color:#ffffff;margin-top:3px;">${esc(clientName)}</div>
+      </td>
+    </tr></table>
   </td></tr>
   <tr><td style="padding:24px;">
     <h2 style="font:bold 20px Arial,sans-serif;color:#1a2366;margin:0 0 4px;">Mesečni izveštaj potrošnje CTP ploča</h2>
