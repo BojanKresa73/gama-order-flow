@@ -418,7 +418,7 @@ Deno.serve(async (req) => {
           showIntro: include_intro !== undefined ? !!include_intro : period === "2026-08-01",
         });
 
-        const subject = `Mesečni izveštaj potrošnje CTP ploča — ${MONTHS[upToMonth]} ${year}.`;
+        const subject = `Mesečni izveštaj potrošnje CTP ploča — ${client.name} — ${MONTHS[upToMonth]} ${year}.`;
 
         if (preview) {
           results.push({ client_id: cid, client: client.name, recipients, html_length: html.length });
