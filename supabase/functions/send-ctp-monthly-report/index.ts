@@ -11,6 +11,10 @@ const MONTHS = [
   "Januar", "Februar", "Mart", "April", "Maj", "Jun",
   "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar",
 ];
+const MONTHS_LOC = [
+  "januaru", "februaru", "martu", "aprilu", "maju", "junu",
+  "julu", "avgustu", "septembru", "oktobru", "novembru", "decembru",
+];
 
 const MIN_PLATES_YEAR = 5; // klijenti sa manje od ovoga se preskaču
 const LOGO_URL =
@@ -69,11 +73,14 @@ function buildHtml(opts: {
   const bars = byMonth
     .map((v, i) => {
       const h = Math.max(2, Math.round((v / max) * 140));
+      const isLast = i === upToMonth;
+      const barColor = isLast ? "#f39237" : "#182641";
+      const valColor = isLast ? "#c86a12" : "#182641";
       return `
-      <td align="center" valign="bottom" style="padding:0 4px;">
-        <div style="font:bold 11px Arial,sans-serif;color:#1F4E79;margin-bottom:4px;">${v}</div>
-        <div style="width:26px;height:${h}px;background:#1F4E79;border-radius:3px 3px 0 0;"></div>
-        <div style="font:11px Arial,sans-serif;color:#666;padding-top:6px;">${MONTHS[i].slice(0, 3)}</div>
+      <td align="center" valign="bottom" style="padding:0 2px;">
+        <div class="bar-val" style="font:bold 11px Arial,sans-serif;color:${valColor};margin-bottom:4px;">${v}</div>
+        <div style="width:76%;max-width:26px;height:${h}px;background:${barColor};border-radius:3px 3px 0 0;margin:0 auto;"></div>
+        <div class="bar-lbl" style="font:11px Arial,sans-serif;color:${isLast ? "#182641" : "#667388"};font-weight:${isLast ? "bold" : "normal"};padding-top:6px;">${MONTHS[i].slice(0, 3)}</div>
       </td>`;
     })
     .join("");
@@ -88,70 +95,89 @@ function buildHtml(opts: {
       if (i <= upToMonth) grid.set(`${i}|${f.format_name}`, Number(f.plates) || 0);
     });
     const head = formatNames
-      .map((n) => `<th style="padding:8px;text-align:right;font:bold 12px Arial,sans-serif;">${esc(n)}</th>`)
+      .map((n) => `<th style="padding:10px 8px;text-align:right;font:bold 12px Arial,sans-serif;color:#ffffff;">${esc(n)}</th>`)
       .join("");
     const rows = byMonth
       .map((v, i) => {
+        const isLast = i === upToMonth;
+        const bg = isLast ? "#fff6ec" : i % 2 === 1 ? "#f8fafc" : "#ffffff";
         const cells = formatNames
           .map((n) => {
             const val = grid.get(`${i}|${n}`) || 0;
-            return `<td style="padding:8px;text-align:right;border-bottom:1px solid #eee;font:13px Arial,sans-serif;">${val || "—"}</td>`;
+            return `<td style="padding:9px 8px;text-align:right;border-bottom:1px solid #e8ecf2;font:13px Arial,sans-serif;color:#334155;">${val || "—"}</td>`;
           })
           .join("");
-        return `<tr><td style="padding:8px;border-bottom:1px solid #eee;font:13px Arial,sans-serif;">${MONTHS[i]}</td>${cells}<td style="padding:8px;text-align:right;border-bottom:1px solid #eee;font:bold 13px Arial,sans-serif;">${v}</td></tr>`;
+        return `<tr style="background:${bg};"><td style="padding:9px 10px;border-bottom:1px solid #e8ecf2;font:${isLast ? "bold " : ""}13px Arial,sans-serif;color:#182641;">${MONTHS[i]}</td>${cells}<td style="padding:9px 10px;text-align:right;border-bottom:1px solid #e8ecf2;font:bold 13px Arial,sans-serif;color:#182641;">${v}</td></tr>`;
       })
       .join("");
     formatTable = `
-      <h3 style="font:bold 16px Arial,sans-serif;color:#1F4E79;margin:28px 0 10px;">Potrošnja po formatima ploča</h3>
-      <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-        <thead><tr style="background:#1F4E79;color:#ffffff;">
-          <th style="padding:8px;text-align:left;font:bold 12px Arial,sans-serif;">Mesec</th>
+      <h3 style="font:bold 15px Arial,sans-serif;color:#182641;margin:28px 0 10px;text-align:left;">Potrošnja po formatima ploča</h3>
+      <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #e3e8f0;">
+        <thead><tr style="background:#182641;color:#ffffff;">
+          <th style="padding:10px;text-align:left;font:bold 12px Arial,sans-serif;color:#ffffff;">Mesec</th>
           ${head}
-          <th style="padding:8px;text-align:right;font:bold 12px Arial,sans-serif;">Ukupno</th>
+          <th style="padding:10px;text-align:right;font:bold 12px Arial,sans-serif;color:#ffffff;">Ukupno</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
   } else {
     const rows = byMonth
-      .map(
-        (v, i) =>
-          `<tr><td style="padding:8px;border-bottom:1px solid #eee;font:13px Arial,sans-serif;">${MONTHS[i]}</td><td style="padding:8px;text-align:right;border-bottom:1px solid #eee;font:bold 13px Arial,sans-serif;">${v}</td></tr>`,
-      )
+      .map((v, i) => {
+        const isLast = i === upToMonth;
+        const bg = isLast ? "#fff6ec" : i % 2 === 1 ? "#f8fafc" : "#ffffff";
+        return `<tr style="background:${bg};"><td style="padding:9px 12px;border-bottom:1px solid #e8ecf2;font:${isLast ? "bold " : ""}13px Arial,sans-serif;color:#182641;">${MONTHS[i]}</td><td style="padding:9px 12px;text-align:right;border-bottom:1px solid #e8ecf2;font:bold 13px Arial,sans-serif;color:#182641;">${v}</td></tr>`;
+      })
       .join("");
     formatTable = `
-      <h3 style="font:bold 16px Arial,sans-serif;color:#1F4E79;margin:28px 0 10px;">Potrošnja po mesecima</h3>
-      <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
-        <thead><tr style="background:#1F4E79;color:#ffffff;">
-          <th style="padding:8px;text-align:left;font:bold 12px Arial,sans-serif;">Mesec</th>
-          <th style="padding:8px;text-align:right;font:bold 12px Arial,sans-serif;">Ploča</th>
+      <h3 style="font:bold 15px Arial,sans-serif;color:#182641;margin:28px 0 10px;text-align:left;">Potrošnja po mesecima</h3>
+      <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #e3e8f0;">
+        <thead><tr style="background:#182641;color:#ffffff;">
+          <th style="padding:10px 12px;text-align:left;font:bold 12px Arial,sans-serif;color:#ffffff;">Mesec</th>
+          <th style="padding:10px 12px;text-align:right;font:bold 12px Arial,sans-serif;color:#ffffff;">Ploča</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
   }
 
   const summary = momText
-    ? `U mesecu ${MONTHS[upToMonth].toLowerCase()} potrošili ste <strong>${last}</strong> ploča, što je <strong>${momText}</strong> u odnosu na prethodni mesec.`
-    : `U mesecu ${MONTHS[upToMonth].toLowerCase()} potrošili ste <strong>${last}</strong> ploča.`;
+    ? `U ${MONTHS_LOC[upToMonth]} potrošili ste <strong>${last}</strong> ploča, što je <strong>${momText}</strong> u odnosu na prethodni mesec.`
+    : `U ${MONTHS_LOC[upToMonth]} potrošili ste <strong>${last}</strong> ploča.`;
 
   return `<!DOCTYPE html>
-<html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f4f6f8;">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;padding:24px 12px;">
-<tr><td align="center">
-<table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden;">
-  <tr><td style="background:#1a2366;padding:26px 28px 24px;">
-    <img src="${LOGO_URL}" alt="Gama United" height="44" style="height:44px;display:block;border:0;margin:0 0 22px;">
-    <div style="font:bold 11px Arial,sans-serif;color:#f5a623;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 8px;">Mesečni izveštaj potrošnje CTP ploča</div>
-    <div style="font:bold 26px Arial,sans-serif;color:#ffffff;line-height:1.2;margin:0 0 8px;">${esc(clientName)}</div>
-    <div style="font:14px Arial,sans-serif;color:#c3caf0;margin:0;">Januar – ${MONTHS[upToMonth]} ${year}.</div>
+<html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting">
+<style>
+  body{margin:0!important;padding:0!important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+  table{border-collapse:collapse;}
+  img{border:0;display:block;}
+  @media screen and (max-width:600px){
+    .outer{padding:12px 6px!important;}
+    .inset{padding-left:18px!important;padding-right:18px!important;}
+    .hero-name{font-size:24px!important;line-height:30px!important;}
+    .bar-val{font-size:9px!important;}
+    .bar-lbl{font-size:9px!important;}
+    .kpi-cell{padding:10px 8px!important;}
+    .kpi-num{font-size:16px!important;}
+    .kpi-lbl{font-size:11px!important;}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#edf0f5;font-family:Arial,Helvetica,sans-serif;color:#182641;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;background:#edf0f5;">
+<tr><td class="outer" align="center" style="padding:24px 12px;">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#ffffff;border-radius:10px;overflow:hidden;">
+  <tr><td class="inset" align="left" style="background:#182641;padding:28px 32px 26px;text-align:left;">
+    <img src="${LOGO_URL}" alt="Gama United" height="48" style="height:48px;width:auto;display:block;border:0;margin:0 0 24px;">
+    <div style="font:bold 11px Arial,sans-serif;color:#f6ae65;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 8px;">Mesečni izveštaj potrošnje CTP ploča</div>
+    <div class="hero-name" style="font:bold 28px Arial,sans-serif;color:#ffffff;line-height:34px;margin:0 0 6px;">${esc(clientName)}</div>
+    <div style="font:14px Arial,sans-serif;color:#c7d1e2;margin:0;">Januar – ${MONTHS[upToMonth]} ${year}.</div>
   </td></tr>
-  <tr><td style="background:#f5a623;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
-  <tr><td style="padding:24px 28px;">
+  <tr><td style="background:#f39237;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+  <tr><td class="inset" align="left" style="padding:26px 32px 28px;text-align:left;">
 ${
   showIntro
     ? `
     <div style="border:1px solid #dbe6f5;background:#ffffff;border-radius:8px;padding:16px 18px;margin:0 0 18px;">
-      <p style="font:bold 15px Arial,sans-serif;color:#1a2366;margin:0 0 8px;">Poštovani saradnici,</p>
+      <p style="font:bold 15px Arial,sans-serif;color:#182641;margin:0 0 8px;">Poštovani saradnici,</p>
       <p style="font:14px Arial,sans-serif;color:#333;line-height:1.65;margin:0 0 10px;">
         U <strong>Gama United</strong> neprekidno radimo na podizanju nivoa usluge i na tome da saradnja sa nama bude
         jednostavnija, brža i transparentnija. U tom duhu uvodimo novu mogućnost: <strong>svakog prvog u mesecu</strong>
@@ -170,28 +196,31 @@ ${
     : ""
 }
 
-
-    <div style="background:#eef3fa;border-left:4px solid #1F4E79;padding:12px 14px;border-radius:6px;font:14px Arial,sans-serif;color:#22314f;">
+    <div style="background:#fff6ec;border-left:4px solid #f39237;padding:14px 16px;font:14px Arial,sans-serif;line-height:22px;color:#182641;">
       ${summary}
     </div>
 
-    <h3 style="font:bold 16px Arial,sans-serif;color:#1F4E79;margin:26px 0 10px;">Broj ploča po mesecima</h3>
-    <table cellpadding="0" cellspacing="0" style="width:100%;"><tr>${bars}</tr></table>
+    <h3 style="font:bold 15px Arial,sans-serif;color:#182641;margin:26px 0 12px;text-align:left;">Broj ploča po mesecima</h3>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;">
+      <tr>${bars}</tr>
+    </table>
 
-    <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;border-collapse:collapse;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;margin-top:24px;border-collapse:separate;border-spacing:0;">
       <tr>
-        <td style="padding:12px;background:#f7f9fc;border-radius:8px;font:13px Arial,sans-serif;color:#555;">
-          Ukupno od početka godine<br><span style="font:bold 20px Arial,sans-serif;color:#1a2366;">${total} ploča</span>
+        <td class="kpi-cell" width="48%" align="left" style="padding:14px 16px;background:#f8fafc;border:1px solid #e3e8f0;border-radius:8px;">
+          <div class="kpi-lbl" style="font:12px Arial,sans-serif;color:#667388;margin:0 0 4px;">Ukupno od početka godine</div>
+          <div class="kpi-num" style="font:bold 20px Arial,sans-serif;color:#182641;">${total} ploča</div>
         </td>
-        <td width="12"></td>
-        <td style="padding:12px;background:#f7f9fc;border-radius:8px;font:13px Arial,sans-serif;color:#555;">
-          Prosečno mesečno<br><span style="font:bold 20px Arial,sans-serif;color:#1a2366;">${avg} ploča</span>
+        <td width="4%">&nbsp;</td>
+        <td class="kpi-cell" width="48%" align="left" style="padding:14px 16px;background:#f8fafc;border:1px solid #e3e8f0;border-radius:8px;">
+          <div class="kpi-lbl" style="font:12px Arial,sans-serif;color:#667388;margin:0 0 4px;">Prosečno mesečno</div>
+          <div class="kpi-num" style="font:bold 20px Arial,sans-serif;color:#182641;">${avg} ploča</div>
         </td>
       </tr>
     </table>
     ${
       yoyText
-        ? `<p style="font:14px Arial,sans-serif;color:#22314f;margin:16px 0 0;">U odnosu na ${MONTHS[upToMonth].toLowerCase()} ${year - 1}. godine: <strong>${yoyText}</strong></p>`
+        ? `<p style="font:13px Arial,sans-serif;color:#475569;margin:14px 0 0;">U odnosu na ${MONTHS[upToMonth].toLowerCase()} ${year - 1}. godine: <strong style="color:#182641;">${yoyText}</strong></p>`
         : ""
     }
     ${(() => {
@@ -216,20 +245,23 @@ ${
       const d = pct(cur, prv);
       const color = prv > 0 && cur >= prv ? "#1a7f37" : prv > 0 ? "#b42318" : "#555";
       return `
-    <h3 style="font:bold 16px Arial,sans-serif;color:#1F4E79;margin:26px 0 10px;">${qNo}. kvartal – poređenje sa prethodnim kvartalom</h3>
-    <p style="font:12px Arial,sans-serif;color:#777;margin:0 0 8px;">${range} ${year}. naspram ${prevQNo}. kvartala ${prevQYear}.${upToMonth - qStart < 2 ? " (kvartal u toku, poređeni isti broj meseci)" : ""}</p>
-    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+    <h3 style="font:bold 15px Arial,sans-serif;color:#182641;margin:26px 0 4px;text-align:left;">${qNo}. kvartal – poređenje sa prethodnim</h3>
+    <p style="font:12px Arial,sans-serif;color:#667388;margin:0 0 10px;line-height:18px;">${range} ${year}. naspram ${prevQNo}. kvartala ${prevQYear}.${upToMonth - qStart < 2 ? " (kvartal u toku, poređeni isti broj meseci)" : ""}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border-spacing:0;">
       <tr>
-        <td style="padding:12px;background:#f7f9fc;border-radius:8px;font:13px Arial,sans-serif;color:#555;">
-          ${qNo}. kvartal ${year}.<br><span style="font:bold 20px Arial,sans-serif;color:#1a2366;">${cur} ploča</span>
+        <td class="kpi-cell" width="32%" align="left" style="padding:12px;background:#f8fafc;border:1px solid #e3e8f0;border-radius:8px;">
+          <div class="kpi-lbl" style="font:12px Arial,sans-serif;color:#667388;margin:0 0 4px;">${qNo}. kvartal ${year}.</div>
+          <div class="kpi-num" style="font:bold 18px Arial,sans-serif;color:#182641;">${cur} ploča</div>
         </td>
-        <td width="12"></td>
-        <td style="padding:12px;background:#f7f9fc;border-radius:8px;font:13px Arial,sans-serif;color:#555;">
-          ${prevQNo}. kvartal ${prevQYear}.<br><span style="font:bold 20px Arial,sans-serif;color:#1a2366;">${prv} ploča</span>
+        <td width="2%">&nbsp;</td>
+        <td class="kpi-cell" width="32%" align="left" style="padding:12px;background:#f8fafc;border:1px solid #e3e8f0;border-radius:8px;">
+          <div class="kpi-lbl" style="font:12px Arial,sans-serif;color:#667388;margin:0 0 4px;">${prevQNo}. kvartal ${prevQYear}.</div>
+          <div class="kpi-num" style="font:bold 18px Arial,sans-serif;color:#182641;">${prv} ploča</div>
         </td>
-        <td width="12"></td>
-        <td style="padding:12px;background:#f7f9fc;border-radius:8px;font:13px Arial,sans-serif;color:#555;">
-          Promena<br><span style="font:bold 20px Arial,sans-serif;color:${color};">${d ?? "—"}</span>
+        <td width="2%">&nbsp;</td>
+        <td class="kpi-cell" width="32%" align="left" style="padding:12px;background:#f8fafc;border:1px solid #e3e8f0;border-radius:8px;">
+          <div class="kpi-lbl" style="font:12px Arial,sans-serif;color:#667388;margin:0 0 4px;">Promena</div>
+          <div class="kpi-num" style="font:bold 18px Arial,sans-serif;color:${color};">${d ?? "—"}</div>
         </td>
       </tr>
     </table>`;
@@ -237,14 +269,16 @@ ${
 
     ${formatTable}
 
-    <p style="font:13px Arial,sans-serif;color:#666;margin-top:26px;line-height:1.6;">
+    <p style="font:13px Arial,sans-serif;color:#667388;margin:26px 0 0;line-height:20px;">
       Ako imate pitanja o izveštaju ili želite detaljniju analizu, slobodno nam se javite.
     </p>
-    <p style="font:13px Arial,sans-serif;color:#1a2366;margin:0;"><strong>Gama United</strong> &nbsp;|&nbsp; bojan.kresovic@gamaunited.rs</p>
   </td></tr>
-  <tr><td style="background:#f7f9fc;padding:14px 24px;font:11px Arial,sans-serif;color:#94a3b8;text-align:center;">
-    Ovaj izveštaj dobijate jer koristite našu CTP uslugu.
-    ${unsubscribeUrl ? ` <a href="${unsubscribeUrl}" style="color:#94a3b8;">Odjava</a>` : ""}
+  <tr><td class="inset" align="left" style="background:#182641;padding:22px 32px;text-align:left;">
+    <div style="font:bold 14px Arial,sans-serif;color:#ffffff;margin:0 0 4px;">Gama United</div>
+    <div style="font:13px Arial,sans-serif;color:#c7d1e2;margin:0 0 12px;"><a href="mailto:bojan.kresovic@gamaunited.rs" style="color:#c7d1e2;text-decoration:none;">bojan.kresovic@gamaunited.rs</a></div>
+    <div style="font:11px Arial,sans-serif;color:#8e9cb5;border-top:1px solid #2e3d59;padding-top:12px;">
+      Ovaj izveštaj dobijate jer koristite našu CTP uslugu.${unsubscribeUrl ? ` &nbsp;·&nbsp; <a href="${unsubscribeUrl}" style="color:#c7d1e2;">Odjava</a>` : ""}
+    </div>
   </td></tr>
 </table>
 </td></tr></table>
