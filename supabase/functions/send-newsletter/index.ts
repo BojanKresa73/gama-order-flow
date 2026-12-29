@@ -1,3 +1,4 @@
+import { parseNewsletterCc } from '../_shared/newsletter-cc.ts';
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "https://esm.sh/resend@3.5.0";
 
@@ -62,7 +63,8 @@ Deno.serve(async (req) => {
     const { data: { user } } = await supabaseUser.auth.getUser();
     if (!user) throw new Error("No user");
 
-    const { campaign_id } = await req.json();
+    const { campaign_id, cc } = await req.json();
+    const copyRecipients = parseNewsletterCc(cc);
     if (!campaign_id) throw new Error("Missing campaign_id");
 
     const supabase = createClient(supabaseUrl, serviceKey);
@@ -166,6 +168,8 @@ Deno.serve(async (req) => {
               "Precedence": "bulk",
             },
           };
+          const copies = copyRecipients.filter(email => email !== send.recipient_email.toLowerCase());
+          if (copies.length) emailData.cc = copies;
           if (replyTo) emailData.reply_to = replyTo;
 
           const result = await resend.emails.send(emailData);
