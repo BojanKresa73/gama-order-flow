@@ -74,8 +74,8 @@ function buildHtml(opts: {
     .map((v, i) => {
       const h = Math.max(2, Math.round((v / max) * 140));
       const isLast = i === upToMonth;
-      const barColor = isLast ? "#f39237" : "#182641";
-      const valColor = isLast ? "#c86a12" : "#182641";
+      const barColor = isLast ? "#38bdf8" : "#182641";
+      const valColor = isLast ? "#0284c7" : "#182641";
       return `
       <td align="center" valign="bottom" style="padding:0 2px;">
         <div class="bar-val" style="font:bold 11px Arial,sans-serif;color:${valColor};margin-bottom:4px;">${v}</div>
@@ -100,7 +100,7 @@ function buildHtml(opts: {
     const rows = byMonth
       .map((v, i) => {
         const isLast = i === upToMonth;
-        const bg = isLast ? "#fff6ec" : i % 2 === 1 ? "#f8fafc" : "#ffffff";
+        const bg = isLast ? "#f0f9ff" : i % 2 === 1 ? "#f8fafc" : "#ffffff";
         const cells = formatNames
           .map((n) => {
             const val = grid.get(`${i}|${n}`) || 0;
@@ -124,7 +124,7 @@ function buildHtml(opts: {
     const rows = byMonth
       .map((v, i) => {
         const isLast = i === upToMonth;
-        const bg = isLast ? "#fff6ec" : i % 2 === 1 ? "#f8fafc" : "#ffffff";
+        const bg = isLast ? "#f0f9ff" : i % 2 === 1 ? "#f8fafc" : "#ffffff";
         return `<tr style="background:${bg};"><td style="padding:9px 12px;border-bottom:1px solid #e8ecf2;font:${isLast ? "bold " : ""}13px Arial,sans-serif;color:#182641;">${MONTHS[i]}</td><td style="padding:9px 12px;text-align:right;border-bottom:1px solid #e8ecf2;font:bold 13px Arial,sans-serif;color:#182641;">${v}</td></tr>`;
       })
       .join("");
@@ -166,12 +166,16 @@ function buildHtml(opts: {
 <tr><td class="outer" align="center" style="padding:24px 12px;">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#ffffff;border-radius:10px;overflow:hidden;">
   <tr><td class="inset" align="left" style="background:#182641;padding:28px 32px 26px;text-align:left;">
-    <img src="${LOGO_URL}" alt="Gama United" height="48" style="height:48px;width:auto;display:block;border:0;margin:0 0 24px;">
-    <div style="font:bold 11px Arial,sans-serif;color:#f6ae65;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 8px;">Mesečni izveštaj potrošnje CTP ploča</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 24px;">
+      <tr><td align="center" style="text-align:center;">
+        <img src="${LOGO_URL}" alt="Gama United" height="66" style="height:66px;width:auto;display:block;border:0;margin:0 auto;">
+      </td></tr>
+    </table>
+    <div style="font:bold 11px Arial,sans-serif;color:#7dd3fc;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 8px;">Mesečni izveštaj potrošnje CTP ploča</div>
     <div class="hero-name" style="font:bold 28px Arial,sans-serif;color:#ffffff;line-height:34px;margin:0 0 6px;">${esc(clientName)}</div>
     <div style="font:14px Arial,sans-serif;color:#c7d1e2;margin:0;">Januar – ${MONTHS[upToMonth]} ${year}.</div>
   </td></tr>
-  <tr><td style="background:#f39237;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+  <tr><td style="background:#38bdf8;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
   <tr><td class="inset" align="left" style="padding:26px 32px 28px;text-align:left;">
 ${
   showIntro
@@ -196,7 +200,7 @@ ${
     : ""
 }
 
-    <div style="background:#fff6ec;border-left:4px solid #f39237;padding:14px 16px;font:14px Arial,sans-serif;line-height:22px;color:#182641;">
+    <div style="background:#f0f9ff;border-left:4px solid #38bdf8;padding:14px 16px;font:14px Arial,sans-serif;line-height:22px;color:#182641;">
       ${summary}
     </div>
 
