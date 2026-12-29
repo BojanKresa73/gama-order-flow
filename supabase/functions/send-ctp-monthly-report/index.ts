@@ -139,18 +139,14 @@ function buildHtml(opts: {
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;padding:24px 12px;">
 <tr><td align="center">
 <table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden;">
-  <tr><td style="background:#1a2366;padding:20px 24px;">
-    <table width="100%" cellpadding="0" cellspacing="0"><tr>
-      <td valign="middle"><img src="${LOGO_URL}" alt="Gama United" height="42" style="height:42px;display:block;border:0;"></td>
-      <td valign="middle" align="right" style="padding-left:16px;">
-        <div style="font:11px Arial,sans-serif;color:#aab3e6;letter-spacing:1px;text-transform:uppercase;">Izveštaj za klijenta</div>
-        <div style="font:bold 17px Arial,sans-serif;color:#ffffff;margin-top:3px;">${esc(clientName)}</div>
-      </td>
-    </tr></table>
+  <tr><td style="background:#1a2366;padding:26px 28px 24px;">
+    <img src="${LOGO_URL}" alt="Gama United" height="44" style="height:44px;display:block;border:0;margin:0 0 22px;">
+    <div style="font:bold 11px Arial,sans-serif;color:#f5a623;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 8px;">Mesečni izveštaj potrošnje CTP ploča</div>
+    <div style="font:bold 26px Arial,sans-serif;color:#ffffff;line-height:1.2;margin:0 0 8px;">${esc(clientName)}</div>
+    <div style="font:14px Arial,sans-serif;color:#c3caf0;margin:0;">Januar – ${MONTHS[upToMonth]} ${year}.</div>
   </td></tr>
-  <tr><td style="padding:24px;">
-    <h2 style="font:bold 20px Arial,sans-serif;color:#1a2366;margin:0 0 4px;">Mesečni izveštaj potrošnje CTP ploča</h2>
-    <p style="font:14px Arial,sans-serif;color:#666;margin:0 0 18px;">${esc(clientName)} &nbsp;|&nbsp; Januar – ${MONTHS[upToMonth]} ${year}.</p>
+  <tr><td style="background:#f5a623;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+  <tr><td style="padding:24px 28px;">
 ${
   showIntro
     ? `
