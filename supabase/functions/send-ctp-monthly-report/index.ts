@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { sendMail } from "../_shared/email-provider.ts";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -263,7 +264,10 @@ Deno.serve(async (req) => {
     let authorized = false;
     const headerSecret = req.headers.get("x-cron-secret");
     const authHeaderRaw = req.headers.get("Authorization") || "";
-    if (cronSecret && (cron_secret === cronSecret || headerSecret === cronSecret)) {
+    if (authenticateCronRequest(req) === null) {
+      // Zakazani poziv sa upravljanim ključem (svakog 1. u mesecu)
+      authorized = true;
+    } else if (cronSecret && (cron_secret === cronSecret || headerSecret === cronSecret)) {
       authorized = true;
     } else if (serviceKey && authHeaderRaw === `Bearer ${serviceKey}`) {
       authorized = true;
